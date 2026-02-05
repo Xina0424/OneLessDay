@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width" />
+  <title>ABC Fitness - About Us</title>
+  <link href="styles.css" rel="stylesheet" />
+</head>
+
+<body>
+
+  <!-- HEADER with LOGO + NAME -->
+  <header>
+    <div class="brand">
+      <img src="Images/ABC/logo.png" alt="ABC Fitness Logo" class="logo">
+      <span class="brand-name">ABC Fitness</span>
+    </div>
+  </header>
+
+  <!-- NAVIGATION -->
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="aboutus.html">About Us</a></li>
+      <li><a href="community.html">Community</a></li>
+    </ul>
+  </nav>
+
+  <main>
+
+    <!-- INSTRUCTORS -->
+    <section class="instructor-section">
+      <h2>Meet Our Instructors</h2>
+      <p>We have a dedicated and diverse team that can cater to your individual goals and needs.</p>
+
+      <div class="instructor-cards">
+        <a href="#" class="instructor-card">
+          <div class="instructor-avatar"></div>
+          <h3>Instructor 1</h3>
+          <p>Name 1</p>
+        </a>
+
+        <a href="#" class="instructor-card">
+          <div class="instructor-avatar"></div>
+          <h3>Instructor 2</h3>
+          <p>Name 2</p>
+        </a>
+
+        <a href="#" class="instructor-card">
+          <div class="instructor-avatar"></div>
+          <h3>Instructor 3</h3>
+          <p>Name 3</p>
+        </a>
+
+        <a href="#" class="instructor-card">
+          <div class="instructor-avatar"></div>
+          <h3>Instructor 4</h3>
+          <p>Name 4</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- CONTACT FORM -->
+    <section class="contact-section">
+      <h2>Contact Us</h2>
+
+      <form id="contactForm">
+        <input type="text" placeholder="Name" required>
+        <input type="email" placeholder="Email" required>
+        <textarea placeholder="Message" required></textarea>
+        <button type="submit">Submit</button>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-content">
+
+      <div class="footer-section">
+        <h3>Hours of Operation</h3>
+        <p>
+          Mon–Fri: 6am to 10pm<br>
+          Sat: 6am to 8pm<br>
+          Sun: Closed
+        </p>
+      </div>
+
+      <div class="footer-section">
+        <h3>Newsletter</h3>
+        <form class="newsletter-form">
+          <input type="email" placeholder="Enter your email" required>
+          <button id="subscribe-btn" type="button">Subscribe</button>
+        </form>
+      </div>
+
+      <div class="footer-section">
+        <h3>Follow Us</h3>
+        <div class="social-links">
+          <a href="https://www.instagram.com" target="_blank">
+            <img src="https://stackblitz.com/storage/blobs/eyJfcmFpbHMiOnsiZGF0YSI6MTI4MDg2NDU4LCJwdXIiOiJibG9iX2lkIn19--6c32ef2295f698fd8f4fdbfa2a4efb3351f4ae03/insta.png"
+                 alt="Instagram" class="social-icon">
+          </a>
+
+          <a href="https://www.facebook.com" target="_blank">
+            <img src="https://stackblitz.com/storage/blobs/eyJfcmFpbHMiOnsiZGF0YSI6MTI4MDkyODA1LCJwdXIiOiJibG9iX2lkIn19--1c56e6a5294bb69443f81669c21f09d23fd1c5bd/facebook.png"
+                 alt="Facebook" class="social-icon">
+          </a>
+
+          <a href="https://www.tiktok.com" target="_blank">
+            <img src="https://stackblitz.com/storage/blobs/eyJfcmFpbHMiOnsiZGF0YSI6MTI4MDkzNjI2LCJwdXIiOiJibG9iX2lkIn19--d2035814a9f6843e2a5b182992c743ec2aa6242e/tik.png"
+                 alt="TikTok" class="social-icon">
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+
+  <script>
+  document.addEventListener("DOMContentLoaded", function() {
+    const contactForm = document.getElementById("contactForm");
+  
+    contactForm.addEventListener("submit", function(event) {
+      event.preventDefault();
+  
+      const name = contactForm.querySelector('input[type="text"]').value;
+      const email = contactForm.querySelector('input[type="email"]').value;
+      const message = contactForm.querySelector('textarea').value;
+  
+      alert(`Thank you for your message, ${name}!`);
+  
+      const submission = {
+        name: name,
+        email: email,
+        message: message,
+        timestamp: new Date().toLocaleString()
+      };
+
+      const storedSubmissions = JSON.parse(localStorage.getItem("contactSubmissions")) || [];
+
+      storedSubmissions.push(submission);
+
+      localStorage.setItem("contactSubmissions", JSON.stringify(storedSubmissions));
+  
+ 
+      contactForm.reset();
+    });
+  });
+  </script>
+  
+
+</body>
+</html>

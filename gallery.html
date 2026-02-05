@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width" />
+  <title>ABC Fitness - Gallery</title>
+  <link href="styles.css" rel="stylesheet" />
+</head>
+
+<body>
+
+  <header>
+    <div class="brand">
+      <img src="Images/ABC/logo.png" alt="ABC Fitness Logo" class="logo">
+      <span class="brand-name">ABC Fitness</span>
+    </div>
+  </header>
+
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="aboutus.html">About Us</a></li>
+      <li><a href="community.html">Community</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <section class="swag">
+      <div class="swag-image">
+        <img src="https://stackblitz.com/storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MTE2MDc4NDgxLCJwdXIiOiJibG9iX2lkIn19--5a2c875a3ae7d259cc2e5bea6200c56997e3ee17/Client2_GroupPilates.png" alt="Group Pilates">
+      </div>
+      <div class="swag-content">
+        <h1>SHOP at ABC FITNESS</h1>
+        <p>Turn your swag on with our premium products that represent your growth and dedication!</p>
+
+      </div>
+    </section>
+    <button id="viewcartBtn">View Cart</button>
+    <button id="clear-cart-btn">Clear Cart</button>
+
+    <section class="class-cards">
+      <section>
+      <div class="cart-class-card">
+        <div class="product-image">
+          <img src="https://stackblitz.com/storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MTE2MDc4NDg3LCJwdXIiOiJibG9iX2lkIn19--4a088e823953205531a62a60a1a547bda57d5eef/Client2_TeeShirt.png" alt= "shirt">
+        <h3>ABC Fitness T-Shirt</h3>
+        <p>$19.99</p>
+        <button class="add-to-cart-btn" data-product="ABC Fitness T-Shirt" data-price="19.99">
+          Add to Cart
+        </button>
+      </div>
+    </section>
+
+    <section>
+      <div class="cart-class-card">
+      <div class="product-image">
+      <img src="https://stackblitz.com/storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MTE2MDc4NDg5LCJwdXIiOiJibG9iX2lkIn19--74eb39506b2caeff516b956fd196040ecf10a85d/Client2_WaterBottle.png" alt= "Bottle">
+        <h3>ABC Fitness Water Bottle</h3>
+        <p>$14.99</p>
+        <button class="add-to-cart-btn" data-product="ABC Fitness Water Bottle" data-price="14.99">
+          Add to Cart
+        </button>
+      </div>
+    </section>
+
+    <section>
+      <div class="cart-class-card">
+      <div class="product-image">
+      <img src="https://stackblitz.com/storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MTE2MDc4NDgyLCJwdXIiOiJibG9iX2lkIn19--74bb47da67b4ab5478107155867f2a06dac634de/Client2_YogaMat.png" alt= "Mat">
+        <h3>ABC Fitness Yoga Mat</h3>
+        <p>$14.99</p>
+        <button class="add-to-cart-btn" data-product="ABC Fitness Yoga Mat" data-price="14.99">
+          Add to Cart
+        </button>
+      </div>
+    </section> </section>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>Hours of Operation</h3>
+        <p>
+          Mon-Fri: 6am to 10pm<br>
+          Sat: 6am to 8pm<br>
+          Sun: Closed
+        </p>
+      </div>
+      <div class="footer-section">
+        <h3>Newsletter</h3>
+        <form class="newsletter-form">
+          <input type="email" placeholder="Enter your email" required>
+          <button id="subscribe-btn" type="button">Subscribe</button>
+        </form>
+      </div>
+      <div class="footer-section">
+        <h3>Follow Us</h3>
+        <div class="social-links">
+          <a href="https://www.instagram.com" target="_blank">
+            <img src="https://stackblitz.com/storage/blobs/eyJfcmFpbHMiOnsiZGF0YSI6MTI4MDg2NDU4LCJwdXIiOiJibG9iX2lkIn19--6c32ef2295f698fd8f4fdbfa2a4efb3351f4ae03/insta.png" alt="Instagram" class="social-icon">
+          </a>
+          <a href="https://www.facebook.com" target="_blank">
+            <img src="https://stackblitz.com/storage/blobs/eyJfcmFpbHMiOnsiZGF0YSI6MTI4MDkyODA1LCJwdXIiOiJibG9iX2lkIn19--1c56e6a5294bb69443f81669c21f09d23fd1c5bd/facebook.png" alt="Facebook" class="social-icon">
+          </a>
+          <a href="https://www.tiktok.com" target="_blank">
+            <img src="https://stackblitz.com/storage/blobs/eyJfcmFpbHMiOnsiZGF0YSI6MTI4MDkzNjI2LCJwdXIiOiJibG9iX2lkIn19--d2035814a9f6843e2a5b182992c743ec2aa6242e/tik.png" alt="TikTok" class="social-icon">
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      const addToCartButtons = document.querySelectorAll('.add-to-cart-btn');
+      const viewCartButton = document.getElementById('viewcartBtn');
+      const clearCartButton = document.getElementById('clear-cart-btn');
+
+      // Initialize sessionStorage cart if empty
+      if (!sessionStorage.getItem("cart")) {
+        sessionStorage.setItem("cart", JSON.stringify([]));
+      }
+
+      // Add items to cart
+      addToCartButtons.forEach(button => {
+        button.addEventListener('click', () => {
+          const product = button.getAttribute("data-product");
+          const price = parseFloat(button.getAttribute("data-price"));
+
+          let cart = JSON.parse(sessionStorage.getItem("cart"));
+          cart.push({ product, price });
+          sessionStorage.setItem("cart", JSON.stringify(cart));
+
+          alert(`${product} added to cart!`);
+          console.log("Cart updated:", cart);
+        });
+      });
+
+      // View cart
+      viewCartButton.addEventListener('click', () => {
+        let cart = JSON.parse(sessionStorage.getItem("cart"));
+        if (cart.length === 0) {
+          alert("Your cart is empty.");
+          return;
+        }
+
+        let output = "Current Cart Items:\n\n";
+        let total = 0;
+        cart.forEach((item, index) => {
+          output += `${index + 1}. ${item.product} - $${item.price.toFixed(2)}\n`;
+          total += item.price;
+        });
+        output += `\nTotal: $${total.toFixed(2)}`;
+        alert(output);
+      });
+
+      // Clear cart
+      clearCartButton.addEventListener('click', () => {
+        sessionStorage.setItem("cart", JSON.stringify([]));
+        alert("Cart cleared.");
+      });
+    });
+  </script>
+
+</body>
+</html>

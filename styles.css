@@ -1,0 +1,158 @@
+/* Navigation bar*/
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #91B9D2;
+  padding: 0.75rem 1.5rem;
+}
+
+/* Logo + bussiness name */
+.brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+/* Logo image */
+.logo {
+  width: 60px;
+  height: auto;
+  background: #DEF479;
+}
+
+/* Business name */
+.brand-name {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 3rem;
+  font-weight: bold;
+  color: #2343BD;
+  white-space: nowrap;
+  background:#fcfcfc;
+}
+
+/* Nav links */
+nav ul {
+  display: flex;
+  gap: 1.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+nav ul li a {
+  text-decoration: none;
+  font-weight: bold;
+  font-family: Arial, sans-serif;
+  color: #303030;
+  padding: 0.5rem;
+}
+
+nav ul li a:hover {
+  background-color: #DEF479;
+  color: #17253F;
+  border-radius: 4px;
+}
+@media (max-width: 600px) {
+  .logo {
+    height: 26px;
+    max-width: 26px;
+  }
+}
+header img.logo {
+  height: 32px !important;
+  width: auto !important;
+  max-width: 32px !important;
+  object-fit: contain;
+}
+.social-icon {
+  width: 24px;
+  height: 24px;
+  vertical-align: middle;
+}
+
+/* sections*/
+section {
+  padding: 3rem 6%;
+  margin: 2rem auto;
+  background-color: #91B9D2;
+  border-left: 6px solid var(--primary-blue);
+  border-radius: 12px;
+}
+.hero {
+  background: #DEF479;
+  color: #17253F;
+  padding: 1rem 6%;
+  border-radius: 0 0 30px 30px;
+}
+.hero h1 {
+  font-size: 2rem;
+}
+
+/*Body*/
+body {
+  margin: 0;
+  font-family: 'Courier New', Courier, monospace;
+  background-color: var(#fcfcfc);
+  line-height: 1.6;
+
+}
+
+/*Images*/
+img {
+  max-width: 100%;
+  height: auto;
+  border: 4px solid #DEF479;
+  border-radius: 14px;
+  outline: #DEF479;
+  justify-content: center;
+}
+.product-image {
+border-width: 3rem;
+justify-content: center;
+}
+
+/*footer*/
+
+footer {
+ background-color: #17253F;
+ color: #fcfcfc;
+  padding: 3rem 6%;
+}
+
+footer h3 {
+  color: #DEF479;
+}
+
+/*buttons*/
+button {
+  color: #fcfcfc;
+  background: #17253F;
+}
+
+/*attempting to align things to the center*/
+header,
+nav,
+main,
+footer,
+section {
+  text-align: center;
+}
+.table-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;  
+  margin: 3rem auto;
+  width: 100%;
+}
+
+.data-table th,
+.data-table td {
+  border-right: 2px solid #91B9D2; 
+}
+
+
+
+
+
